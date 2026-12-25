@@ -1,0 +1,26 @@
+{
+  "namespace": "Notion",
+  "oneModule": true,
+  "omitted": ["Notion-Version"],
+  "corrections": {
+    "paths": {
+      "/v1/pages": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "children": {"items": {"type": "object"}},
+                    "icon": {"type": "object", "format": null},
+                    "cover": {"type": "object", "format": null}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
