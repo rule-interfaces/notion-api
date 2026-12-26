@@ -7,34 +7,35 @@ public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 public import JSON
+public import Notion_Types
 
-extension Notion.API.V1.DataSources {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+extension NotionContracts.API.V1.DataSources {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Templates: Templates.Interface, Sendable {
         public protocol Interface {
-            func get(dataSourceId: String, _ query: Notion.API.V1.DataSources.Templates.Request.GetQuery) async throws(Notion.Failure) -> JSON
+            func get(dataSourceId: String, _ query: NotionContracts.API.V1.DataSources.Templates.Request.GetQuery) async throws(Notion.Failure) -> JSON
         }
     }
 }
 
-extension Notion.API.V1.DataSources.Templates: HTTP.Interface {}
+extension NotionContracts.API.V1.DataSources.Templates: HTTP.Interface {}
 
-extension Notion.API.V1.DataSources.Templates.Get: HTTP.Operation {
+extension NotionContracts.API.V1.DataSources.Templates.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v1/data_sources"
         \.dataSourceId
         "templates"
-        HTTP.Query.form(Notion.API.V1.DataSources.Templates.Request.GetQuery.self)
+        HTTP.Query.form(NotionContracts.API.V1.DataSources.Templates.Request.GetQuery.self)
     }
 }
 
-extension Notion.API.V1.DataSources.Templates {
+extension NotionContracts.API.V1.DataSources.Templates {
     public enum Request {}
 }
 
-extension Notion.API.V1.DataSources.Templates.Request {
+extension NotionContracts.API.V1.DataSources.Templates.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var startCursor: String?

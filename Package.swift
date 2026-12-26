@@ -21,10 +21,11 @@ let package = Package(
         .trait(name: "Generator", description: "Notion Generator: writes Sources/Notion/Generated from the pinned description"),
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/ietf-rfc-9562", branch: "main"),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
         .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Either", "Form", "Interface", "JSON"]),
-        .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["Macros"]),
+        .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["Macros", "IETF_RFC_9562"]),
         .package(
             url: "https://github.com/rule-codes/openapi",
             branch: "main",
@@ -35,7 +36,7 @@ let package = Package(
             branch: "main",
             traits: [.trait(name: "Interface", condition: .when(traits: ["HTTPClient"]))]
         ),
-        .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["Macros"]),
+        .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["Macros", "IETF_RFC_9562"]),
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Syntax"]),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
@@ -43,8 +44,24 @@ let package = Package(
     ],
     targets: [
         .target(
+            name: "Notion Types",
+            dependencies: [
+                .product(name: "Byte", package: "byte"),
+                .product(name: "Coder", package: "coder"),
+                .product(name: "HTTP", package: "http"),
+                .product(name: "HTTP Router", package: "http-router"),
+                .product(name: "HTTP Router Interface", package: "http-router"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "IETF RFC 9562", package: "ietf-rfc-9562"),
+                .product(name: "JSON", package: "json"),
+                .product(name: "JSON IETF RFC 9562", package: "json"),
+                .product(name: "JSON Macros", package: "json"),
+            ]
+        ),
+        .target(
             name: "Notion",
             dependencies: [
+                .target(name: "Notion Types"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
@@ -58,6 +75,9 @@ let package = Package(
                 .product(name: "Coder", package: "coder"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Byte", package: "byte"),
+                .product(name: "Form IETF RFC 4122", package: "form"),
+                .product(name: "IETF RFC 9562", package: "ietf-rfc-9562"),
+                .product(name: "JSON IETF RFC 9562", package: "json"),
             ]
         ),
         .target(

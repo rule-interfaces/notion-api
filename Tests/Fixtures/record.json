@@ -25,6 +25,52 @@
     "POST /v1/pages/{page_id}/move": "v1.page(_:).move",
     "POST /v1/search": "v1.search.create"
   },
+  "cases": {
+    "Notion.API.V1.Pages.Markdown.Request.Update.InsertContent.Position.TypeValue": {
+      "end": "end",
+      "start": "start"
+    },
+    "Notion.API.V1.Pages.Markdown.Request.Update.TypeValue": {
+      "insert_content": "insertContent",
+      "replace_content": "replaceContent",
+      "replace_content_range": "replaceContentRange",
+      "update_content": "updateContent"
+    },
+    "Notion.API.V1.Search.Request.Create.Filter.Value": {
+      "data_source": "dataSource",
+      "page": "page"
+    },
+    "Notion.BlockObjectRequest": {
+      "bulletedListItemBlockRequest": "bulletedListItemBlockRequest",
+      "paragraphBlockRequest": "paragraphBlockRequest"
+    },
+    "Notion.MovePageParentRequest": {
+      "object(type=database_id)": "databaseId",
+      "object(type=page_id)": "pageId",
+      "object(type=workspace)": "workspace"
+    },
+    "Notion.MovePageParentRequest.DatabaseId.TypeValue": {
+      "database_id": "databaseId"
+    },
+    "Notion.MovePageParentRequest.PageId.TypeValue": {
+      "page_id": "pageId"
+    },
+    "Notion.MovePageParentRequest.Workspace.TypeValue": {
+      "workspace": "workspace"
+    },
+    "Notion.ParentRequest": {
+      "dataSourceIdParentRequest": "dataSourceIdParentRequest",
+      "object(type=workspace)": "workspace",
+      "pageIdParentRequest": "pageIdParentRequest"
+    },
+    "Notion.ParentRequest.Workspace.TypeValue": {
+      "workspace": "workspace"
+    },
+    "Notion.SortObject.Direction": {
+      "ascending": "ascending",
+      "descending": "descending"
+    }
+  },
   "nested": [
     "Notion.API.V1.Blocks.Children.Request.GetQuery",
     "Notion.API.V1.Blocks.Children.Request.Update",
@@ -36,7 +82,7 @@
     "Notion.API.V1.Comments.Request.GetQuery",
     "Notion.API.V1.DataSources.Request.Create",
     "Notion.API.V1.DataSources.Request.Query",
-    "Notion.API.V1.DataSources.Request.QueryQuery",
+    "Notion.API.V1.DataSources.Request.Query2",
     "Notion.API.V1.DataSources.Request.Update",
     "Notion.API.V1.DataSources.Templates.Request.GetQuery",
     "Notion.API.V1.Pages.Markdown.Reply.Get",
@@ -68,13 +114,17 @@
     "Notion.API.V1.Users.Me.Reply.Get.Bot.Owner",
     "Notion.API.V1.Users.Me.Reply.Get.Bot.Owner.User",
     "Notion.API.V1.Users.Me.Reply.Get.Bot.Owner.User.Person",
-    "Notion.API.V1.Users.Request.GetQueryQuery",
+    "Notion.API.V1.Users.Request.GetQuery",
     "Notion.BulletedListItemBlockRequest.BulletedListItem",
-    "Notion.MovePageParentRequest.Object",
-    "Notion.MovePageParentRequest.ObjectValue",
-    "Notion.MovePageParentRequest.ObjectValueValue",
+    "Notion.MovePageParentRequest.DatabaseId",
+    "Notion.MovePageParentRequest.DatabaseId.TypeValue",
+    "Notion.MovePageParentRequest.PageId",
+    "Notion.MovePageParentRequest.PageId.TypeValue",
+    "Notion.MovePageParentRequest.Workspace",
+    "Notion.MovePageParentRequest.Workspace.TypeValue",
     "Notion.ParagraphBlockRequest.Paragraph",
-    "Notion.ParentRequest.Object",
+    "Notion.ParentRequest.Workspace",
+    "Notion.ParentRequest.Workspace.TypeValue",
     "Notion.RichTextRequest.Text",
     "Notion.RichTextRequest.Text.Link",
     "Notion.SortObject.Direction"

@@ -80,7 +80,7 @@ extension Notion.API.Test.Unit {
     @Test
     func `the children, the icon and the cover of a new page are objects`() throws {
         let page = Notion.API.V1.Pages.Request.Create(
-            parent: .pageIdParentRequest(.init(pageId: "a")),
+            parent: .pageIdParentRequest(.init(pageId: .init(text: "a"))),
             properties: JSON.object([]),
             children: [JSON.object([])],
             icon: JSON.object([]),

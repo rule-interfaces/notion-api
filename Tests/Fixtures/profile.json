@@ -1,6 +1,5 @@
 {
   "namespace": "Notion",
-  "oneModule": true,
   "omitted": ["Notion-Version"],
   "corrections": {
     "paths": {
