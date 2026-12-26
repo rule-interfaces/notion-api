@@ -1,1 +1,1 @@
-@frozen public enum Notion {}
+public enum Notion {}

@@ -66,63 +66,63 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 ### `NotionContracts.API.V1.Blocks`
 
-- `get(blockId:)`: `GET /`
-- `update(blockId:_:)`: `PATCH /`
-- `delete(blockId:)`: `DELETE /`
+- `get(blockId:)`: `GET /v1/blocks/{blockId}`
+- `update(blockId:_:)`: `PATCH /v1/blocks/{blockId}`
+- `delete(blockId:)`: `DELETE /v1/blocks/{blockId}`
 
 ### `NotionContracts.API.V1.Blocks.Children`
 
-- `get(blockId:_:)`: `GET /`
-- `update(blockId:_:)`: `PATCH /`
+- `get(blockId:_:)`: `GET /v1/blocks/{blockId}/children`
+- `update(blockId:_:)`: `PATCH /v1/blocks/{blockId}/children`
 
 ### `NotionContracts.API.V1.Comments`
 
-- `get(_:)`: `GET /`
-- `create(_:)`: `POST /`
+- `get(_:)`: `GET /v1/comments`
+- `create(_:)`: `POST /v1/comments`
 
 ### `NotionContracts.API.V1.DataSources`
 
-- `query(dataSourceId:_:_:)`: `POST /`
-- `get(dataSourceId:)`: `GET /`
-- `update(dataSourceId:_:)`: `PATCH /`
-- `create(_:)`: `POST /`
+- `query(dataSourceId:_:_:)`: `POST /v1/data_sources/{dataSourceId}/query`
+- `get(dataSourceId:)`: `GET /v1/data_sources/{dataSourceId}`
+- `update(dataSourceId:_:)`: `PATCH /v1/data_sources/{dataSourceId}`
+- `create(_:)`: `POST /v1/data_sources`
 
 ### `NotionContracts.API.V1.DataSources.Templates`
 
-- `get(dataSourceId:_:)`: `GET /`
+- `get(dataSourceId:_:)`: `GET /v1/data_sources/{dataSourceId}/templates`
 
 ### `NotionContracts.API.V1.Databases`
 
-- `get(databaseId:)`: `GET /`
+- `get(databaseId:)`: `GET /v1/databases/{databaseId}`
 
 ### `NotionContracts.API.V1.Pages`
 
-- `get(pageId:_:)`: `GET /`
-- `update(pageId:_:)`: `PATCH /`
-- `create(_:)`: `POST /`
-- `move(pageId:_:)`: `POST /`
+- `get(pageId:_:)`: `GET /v1/pages/{pageId}`
+- `update(pageId:_:)`: `PATCH /v1/pages/{pageId}`
+- `create(_:)`: `POST /v1/pages`
+- `move(pageId:_:)`: `POST /v1/pages/{pageId}/move`
 
 ### `NotionContracts.API.V1.Pages.Markdown`
 
-- `get(pageId:_:)`: `GET /`
-- `update(pageId:_:)`: `PATCH /`
+- `get(pageId:_:)`: `GET /v1/pages/{pageId}/markdown`
+- `update(pageId:_:)`: `PATCH /v1/pages/{pageId}/markdown`
 
 ### `NotionContracts.API.V1.Pages.Properties`
 
-- `get(pageId:propertyId:_:)`: `GET /`
+- `get(pageId:propertyId:_:)`: `GET /v1/pages/{pageId}/properties/{propertyId}`
 
 ### `NotionContracts.API.V1.Search`
 
-- `create(_:)`: `POST /`
+- `create(_:)`: `POST /v1/search`
 
 ### `NotionContracts.API.V1.Users`
 
-- `get(userId:)`
-- `get(_:)`
+- `get(userId:)`: `GET /v1/users/{userId}`
+- `get(_:)`: `GET /v1/users`
 
 ### `NotionContracts.API.V1.Users.Me`
 
-- `get()`: `GET /`
+- `get()`: `GET /v1/users/me`
 
 ## Laws
 

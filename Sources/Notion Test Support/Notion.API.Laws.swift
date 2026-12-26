@@ -1,7 +1,6 @@
 public import Notion
 
 extension Notion.API {
-    @frozen
     public enum Laws {}
 }
 

@@ -8,20 +8,13 @@ import Interface_Test_Support
 import JSON
 import Notion
 import Notion_Test_Support
+import Standard_Library_Extensions_Test_Support
 import Testing
 
-extension Notion.API {
-    @Suite
-    struct Test {
-        @Suite
-        struct Unit {}
+@Suite
+struct `Notion.API Tests` {}
 
-        @Suite
-        struct Integration {}
-    }
-}
-
-extension Notion.API.Test.Unit {
+extension `Notion.API Tests` {
     static let comment = Notion.API.V1.Comments.Request.Create(
         parent: .init(pageId: "5c6a2821-6bb1-4a7e-b6e1-c50111515c3d"),
         richText: [.init(text: .init(content: "Hello world"))]
@@ -50,7 +43,7 @@ extension Notion.API.Test.Unit {
         )
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `the description's reply for the token's user reads and is written back`() async throws {
         let user = try await Self.answering(.ok, Self.bot).v1.users.me.get()
 
@@ -60,7 +53,7 @@ extension Notion.API.Test.Unit {
         #expect(try Notion.API.V1.Users.Me.Reply.Get.coder.parse(json: written) == user)
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `the description's reply for a new comment reads as the object it is`() async throws {
         let reply = try await Self.answering(.ok, Self.created).v1.comments.create(Self.comment)
 
@@ -68,7 +61,7 @@ extension Notion.API.Test.Unit {
         #expect(reply.isObject)
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a refusal is the status, the code and the message Notion answered`() async {
         let notion = Self.answering(.badRequest, #"{"object":"error","status":400,"code":"validation_error","message":"body failed validation"}"#)
 
@@ -93,10 +86,8 @@ extension Notion.API.Test.Unit {
     }
 }
 
-extension Notion.API.Test.Integration {
-    static let comment = Notion.API.Test.Unit.comment
-
-    @Test(.timeLimit(.minutes(1)))
+extension `Notion.API Tests` {
+    @Test(.hang)
     func `the root built over the served fake keeps each comment it was sent`() async throws {
         let commented = Interface::Interface.Recording<Notion.API.V1.Comments.Request.Create>()
         let notion = Notion.API(sending: Notion.API.served(.holding(commented)))
@@ -106,11 +97,24 @@ extension Notion.API.Test.Integration {
         #expect(commented.calls == [Self.comment])
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a comment sent through the answer ends as the implementation called directly`() async {
         let notion = Notion.API.holding(Interface::Interface.Recording())
 
         #expect(await Notion.API.Laws.answers(Self.comment, as: notion))
         #expect(await Notion.API.Laws.answers(.init(parent: .init(pageId: "a"), richText: []), as: notion))
+    }
+}
+
+extension `Notion.API Tests` {
+    @Test(.hang)
+    func `a call type is named and the call is made through the public import`() async {
+        let call: Notion.API.Call = .v1(.comments(.get(.init(.init(blockId: "a")))))
+        let notion = Notion.API(sending: { _ in HTTP.Router.Response(status: .unauthorized) })
+
+        await #expect(throws: Notion.Failure.refused(.unauthorized, code: nil, reason: nil)) {
+            _ = try await notion.v1.comments.get(Notion.API.V1.Comments.Request.GetQuery(blockId: "a"))
+        }
+        #expect(call == .v1(.comments(.get(.init(.init(blockId: "a"))))))
     }
 }

@@ -11,21 +11,20 @@
     import Notion
     import Notion_HTTP_Client
     import Notion_Test_Support
+    import Standard_Library_Extensions_Test_Support
     import Synchronization
     import Testing
 
-    extension Notion.Token {
-        @Suite
-        struct Test {
-            @Suite
-            struct Integration {}
-        }
-    }
+    @Suite
+    struct `Notion Tests` {}
 
-    extension Notion.Token.Test.Integration {
-        static let comment = Notion.API.Test.Unit.comment
+    extension `Notion Tests` {
+        static let comment = Notion.API.V1.Comments.Request.Create(
+            parent: .init(pageId: "5c6a2821-6bb1-4a7e-b6e1-c50111515c3d"),
+            richText: [.init(text: .init(content: "Hello world"))]
+        )
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `the client sends one whole request to Notion's origin, and the router reads it back`() async throws {
             // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
             let asked = Mutex<[HTTP.Router.Request]>([])
@@ -53,7 +52,7 @@
             #expect(commented.calls == [Self.comment])
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a page's Markdown is asked with the version the description gives it`() async throws {
             // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
             let asked = Mutex<[HTTP.Router.Request]>([])
