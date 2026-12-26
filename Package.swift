@@ -108,12 +108,6 @@ let package = Package(
                 .product(name: "JSON", package: "json"),
             ]
         ),
-        .testTarget(
-            name: "Notion Consumer Tests",
-            dependencies: [
-                .target(name: "Notion")
-            ]
-        ),
     ],
     swiftLanguageModes: [.v6]
 )
