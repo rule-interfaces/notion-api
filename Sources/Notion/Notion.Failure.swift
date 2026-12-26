@@ -1,4 +1,5 @@
 public import IETF_RFC_9110
+public import Notion_Types
 
 extension Notion {
     @frozen public enum Failure: Swift.Error, Hashable, Sendable {

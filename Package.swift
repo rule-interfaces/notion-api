@@ -46,12 +46,7 @@ let package = Package(
         .target(
             name: "Notion Types",
             dependencies: [
-                .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
-                .product(name: "HTTP", package: "http"),
-                .product(name: "HTTP Router", package: "http-router"),
-                .product(name: "HTTP Router Interface", package: "http-router"),
-                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "IETF RFC 9562", package: "ietf-rfc-9562"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON IETF RFC 9562", package: "json"),

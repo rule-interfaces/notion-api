@@ -4,6 +4,7 @@ public import HTTP
 public import HTTP_Router
 public import IETF_RFC_9110
 import JSON
+public import Notion_Types
 
 extension Notion.Failure {
     @frozen public struct Refusal: Sendable {

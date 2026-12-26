@@ -1,6 +1,7 @@
 public import HTTP
 public import HTTP_Router
 public import HTTP_Router_Interface
+public import Notion_Types
 
 extension Notion.Failure: HTTP.Failure {
     public static var refusal: Refusal { Refusal() }
