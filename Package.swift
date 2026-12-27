@@ -140,6 +140,12 @@ let package = Package(
                 .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
+        .testTarget(
+            name: "Notion Tests",
+            dependencies: [
+                .target(name: "Notion")
+            ]
+        ),
     ],
     swiftLanguageModes: [.v6]
 )

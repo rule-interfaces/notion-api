@@ -68,5 +68,16 @@
             let versions = asked.withLock { $0.map { $0.headers[Notion.Version.field].first?.text } }
             #expect(versions == ["2026-03-11", "2025-09-03"])
         }
+        @Test(.hang)
+        func `a network that fails and a reply that cannot be read are failures of their own`() async throws {
+            let silent = HTTP.Client(send: { _ throws(HTTP.Client.Error) in throw .unreachable })
+            let empty = HTTP.Client.answered { _ in .init(status: .ok, headers: [], content: []) }
+            let unreached = Notion.API(over: try Notion.client(token: "secret", over: silent))
+            let unread = Notion.API(over: try Notion.client(token: "secret", over: empty))
+
+            await #expect(throws: Notion.Failure.unreachable) { _ = try await unreached.v1.pages.get(pageId: "a", .init()) }
+            await #expect(throws: Notion.Failure.unreadable) { _ = try await unread.v1.pages.get(pageId: "a", .init()) }
+        }
+
     }
 #endif
