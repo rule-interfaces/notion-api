@@ -1,0 +1,11 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/makenotion/notion-mcp-server/main/scripts/notion-openapi.json",
+    "file": "Tests/Fixtures/openapi.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/makenotion/notion-mcp-server/main/LICENSE",
+    "file": "Tests/Fixtures/LICENSE-MIT",
+    "unchanged": true
+  }
+]
