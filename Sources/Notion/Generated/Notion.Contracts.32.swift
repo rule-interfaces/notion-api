@@ -13,8 +13,20 @@ extension Notion.Path.V1 {
 }
 
 extension Notion.Path.V1.DataSource {
-    public func query(_ query: NotionContracts.API.V1.DataSources.Request.Query2, _ request: NotionContracts.API.V1.DataSources.Request.Query) async throws(Notion.Failure) -> JSON {
-        try await self.contract.v1.dataSources.query(dataSourceId: self.dataSourceId, query, request)
+    public func query(
+        filterProperties: [String]? = nil,
+        filter: JSON? = nil,
+        sorts: [Notion.SortObject]? = nil,
+        startCursor: String? = nil,
+        pageSize: Int64? = nil,
+        archived: Bool? = nil,
+        inTrash: Bool? = nil
+    ) async throws(Notion.Failure) -> JSON {
+        try await self.contract.v1.dataSources.query(
+            dataSourceId: self.dataSourceId,
+            NotionContracts.API.V1.DataSources.Request.Query2(filterProperties: filterProperties),
+            NotionContracts.API.V1.DataSources.Request.Query(filter: filter, sorts: sorts, startCursor: startCursor, pageSize: pageSize, archived: archived, inTrash: inTrash)
+        )
     }
 
     public func get() async throws(Notion.Failure) -> JSON { try await self.contract.v1.dataSources.get(dataSourceId: self.dataSourceId) }

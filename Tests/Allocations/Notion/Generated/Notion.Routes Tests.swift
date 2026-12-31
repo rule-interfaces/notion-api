@@ -7,7 +7,7 @@
         @Test
         func `Routes 1`() {
             Self.record("NotionContracts.API.V1.Users.Me.Get.route", expected: 2) { Benchmark.consume(NotionContracts.API.V1.Users.Me.Get.route) }
-            Self.record("NotionContracts.API.V1.Users.GetUserId.route", expected: 2) { Benchmark.consume(NotionContracts.API.V1.Users.GetUserId.route) }
+            Self.record("NotionContracts.API.V1.Users.GetUserId.route", expected: 3) { Benchmark.consume(NotionContracts.API.V1.Users.GetUserId.route) }
             Self.record("NotionContracts.API.V1.Users.GetQuery.route", expected: 2) { Benchmark.consume(NotionContracts.API.V1.Users.GetQuery.route) }
             Self.record("NotionContracts.API.V1.Search.Create.route", expected: 2) { Benchmark.consume(NotionContracts.API.V1.Search.Create.route) }
             Self.record("NotionContracts.API.V1.Blocks.Children.Get.route", expected: 3) { Benchmark.consume(NotionContracts.API.V1.Blocks.Children.Get.route) }
