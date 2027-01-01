@@ -7,7 +7,7 @@ import JSON
 public import Notion_Types
 
 extension Notion.Failure {
-    @frozen public struct Refusal: Sendable {
+    @frozen public struct Refusal {
         public init() {}
     }
 }

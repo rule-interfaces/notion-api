@@ -2,7 +2,7 @@ public import IETF_RFC_9110
 public import Notion_Types
 
 extension Notion {
-    @frozen public enum Failure: Swift.Error, Hashable, Sendable {
+    @frozen public enum Failure: Swift.Error, Hashable {
         case refused(IETF.RFC.`9110`.Status, code: String?, reason: String?)
         case unreachable
         case unreadable
