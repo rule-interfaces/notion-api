@@ -27,7 +27,7 @@ extension `Notion.API Tests` {
         #"{"object":"comment","id":"b52b8ed6-e029-4707-a671-832549c09de3","parent":{"type":"page_id","page_id":"5c6a2821-6bb1-4a7e-b6e1-c50111515c3d"},"discussion_id":"f1407351-36f5-4c49-a13c-49f8ba11776d","rich_text":[{"type":"text","text":{"content":"Hello world","link":null}}]}"#
 
     static func answering(_ status: IETF.RFC.`9110`.Status, _ body: String) -> Notion.API {
-        Notion.API(sending: { _ in HTTP.Router.Response(status: status, headers: [], content: body.utf8.map(Byte.init(bitPattern:))) })
+        Notion.API(sending: { _ in HTTP.Router.Response(status: status, headers: [], content: [Byte](utf8: body)) })
     }
 
     @Test
@@ -38,7 +38,7 @@ extension `Notion.API Tests` {
         #expect(request.target.reference == "/v1/comments")
         #expect(try Notion.API.Laws.reads(.v1(.comments(.create(.init(Self.comment))))))
         #expect(
-            Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+            Swift::String(decoding: request.content ?? [], as: UTF8.self)
                 == #"{"parent":{"page_id":"5c6a2821-6bb1-4a7e-b6e1-c50111515c3d"},"rich_text":[{"text":{"content":"Hello world"}}]}"#
         )
     }
@@ -80,7 +80,7 @@ extension `Notion.API Tests` {
             cover: JSON.object([])
         )
         let request = try Notion.API.router.request(for: .v1(.pages(.create(.init(page)))))
-        let text = Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+        let text = Swift::String(decoding: request.content ?? [], as: UTF8.self)
 
         #expect(text.contains(#""children":[{}],"icon":{},"cover":{}"#))
     }

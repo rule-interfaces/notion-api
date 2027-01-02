@@ -46,7 +46,7 @@
             #expect(request.headers[.init(unchecked: "Accept")].first?.text == "application/json")
             #expect(request.headers[.contentType].first?.text == "application/json")
             #expect(
-                Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+                Swift::String(decoding: request.content ?? [], as: UTF8.self)
                     == #"{"parent":{"page_id":"5c6a2821-6bb1-4a7e-b6e1-c50111515c3d"},"rich_text":[{"text":{"content":"Hello world"}}]}"#
             )
             #expect(commented.calls == [Self.comment])
